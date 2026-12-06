@@ -55,6 +55,11 @@
 #cheatEmoji{font-size:clamp(58px,13vw,86px);line-height:1.2;margin-bottom:12px}
 #cheatText{font-size:clamp(25px,6vw,36px);font-weight:1000;line-height:1.15;margin:0 0 24px}
 #cheatButton{min-width:190px;padding:14px 28px;border:4px solid white;border-radius:22px;background:linear-gradient(#c9f4cf,#79ce91);color:#245b39;font-size:23px;box-shadow:0 6px 0 #4d9e67}
+#cheatDigits{min-height:42px;margin:4px auto 12px;padding:8px 18px;width:190px;border:3px solid #b9dce7;border-radius:15px;background:white;color:#367d94;font-size:24px;letter-spacing:9px;font-weight:1000}
+#cheatKeypad{display:grid;grid-template-columns:repeat(3,58px);justify-content:center;gap:8px;margin:0 auto 12px}
+#cheatKeypad button{height:48px;border:3px solid white;border-radius:15px;background:linear-gradient(#dff6ff,#a8dff0);color:#315c70;font-size:21px;box-shadow:0 4px 0 #79b8ca}
+#cheatKeypad button.action{background:linear-gradient(#ffe9bb,#ffbd85);color:#80513a;font-size:14px}
+#cheatFeedback{min-height:22px;margin:4px 0 12px;font-size:14px;font-weight:900;color:#379bb0}
 </style>
 </head>
 <body><main class="app">
@@ -73,7 +78,7 @@
 <div class="swipe-note">Or swipe to move!</div>
 </div>
 
-<div class="bottom"><button id="play">▶ Play</button><button id="restartBottom">↻ Restart</button></div><div class="wave-modal" id="waveModal" style="display:none" aria-label="Choose a wave"><div class="wave-menu"><div class="wave-menu-title">JELLY JUMP!</div><h2>Choose your wave</h2><div class="wave-list" id="waveList"></div><div class="wave-menu-actions"><button id="waveCancel">Cancel</button><button id="waveStart">▶ Start wave</button></div></div></div><div id="cheatScreen" role="dialog" aria-modal="true" aria-label="Secret cheat screen"><div id="cheatCard"><div id="cheatEmoji">😂</div><div id="cheatText">You thought you could cheat!</div><button id="cheatButton">CHEAT</button></div></div>
+<div class="bottom"><button id="play">▶ Play</button><button id="restartBottom">↻ Restart</button></div><div class="wave-modal" id="waveModal" style="display:none" aria-label="Choose a wave"><div class="wave-menu"><div class="wave-menu-title">JELLY JUMP!</div><h2>Choose your wave</h2><div class="wave-list" id="waveList"></div><div class="wave-menu-actions"><button id="waveCancel">Cancel</button><button id="waveStart">▶ Start wave</button></div></div></div><div id="cheatScreen" role="dialog" aria-modal="true" aria-label="Secret cheat screen"><div id="cheatCard"><div id="cheatEmoji">😂</div><div id="cheatText">You thought you could cheat!</div><div id="cheatDigits" aria-live="polite">○ ○ ○ ○</div><div id="cheatKeypad" aria-label="Enter secret code"><button type="button" data-cheat-key="1">1</button><button type="button" data-cheat-key="2">2</button><button type="button" data-cheat-key="3">3</button><button type="button" data-cheat-key="4">4</button><button type="button" data-cheat-key="5">5</button><button type="button" data-cheat-key="6">6</button><button type="button" data-cheat-key="7">7</button><button type="button" data-cheat-key="8">8</button><button type="button" data-cheat-key="9">9</button><button type="button" class="action" data-cheat-key="clear">CLEAR</button><button type="button" data-cheat-key="0">0</button><button type="button" class="action" data-cheat-key="enter">OK</button></div><div id="cheatFeedback" aria-live="polite">Enter your secret code!</div><button id="cheatButton" style="display:none">CHEAT</button></div></div>
  <div class="mobile-controls" aria-label="Movement controls"><button id="leftMove" aria-label="Move left">◀</button><button id="slideMove" aria-label="Slide">SLIDE</button><button id="rightMove" aria-label="Move right">▶</button></div>
 <div id="wavePanel"><label for="waveSelect">🌈 Wave</label><select id="waveSelect" aria-label="Choose starting wave"></select><span id="waveStatus"></span></div>
 <div id="choices">
@@ -731,6 +736,9 @@ function loop(){requestAnimationFrame(loop);document.body.classList.toggle('game
  $('play').onclick=()=>{if(running){running=false;stopMusic();startMenuMusic();$('play').textContent='▶ Resume';$('controlGuide').style.display='block';setPausedVisual(true)}else if(!over&&$('play').textContent.includes('Resume')){running=true;setPausedVisual(false);$('play').textContent='Ⅱ Pause';$('controlGuide').style.display='none';startMusic()}else start()};
 $('restartBottom').onclick=()=>openWaveMenu();
 $('waveCancel').onclick=()=>{const cancelledAfterDeath=$('waveModal').dataset.afterDeath==='yes';$('waveModal').style.display='none';if(cancelledAfterDeath){$('cheatScreen').style.display='flex';return}if(over){$('gameTitle').style.display='block';$('gameTitle').classList.add('bam-title')}else if(!running){$('controlGuide').style.display='block';$('play').textContent='▶ Resume';setPausedVisual(true)}};
+const CHEAT_CODE='4826';let cheatEntry='';
+function showCheatDigits(){$('cheatDigits').textContent=cheatEntry.padEnd(4,'○').split('').join(' ')}
+document.querySelectorAll('[data-cheat-key]').forEach(key=>key.onclick=()=>{const value=key.dataset.cheatKey;if(value==='clear'){cheatEntry='';$('cheatFeedback').textContent='Enter your secret code!';}else if(value==='enter'){if(cheatEntry===CHEAT_CODE){$('cheatFeedback').textContent='Correct! Secret unlocked! ✨';$('cheatKeypad').style.display='none';$('cheatDigits').style.display='none';$('cheatButton').style.display='inline-block';}else{cheatEntry='';$('cheatFeedback').textContent='Nope! Try again 😜';}}else if(cheatEntry.length<4){cheatEntry+=value;}showCheatDigits()});
 $('cheatButton').onclick=()=>{$('cheatScreen').style.display='none';over=false;paused=false;running=true;setPausedVisual(false);$('play').textContent='Ⅱ Pause';$('controlGuide').style.display='none';document.body.classList.add('game-running');startMusic()};
 $('waveStart').onclick=()=>start();
 $('pause').onclick=()=>{if(running){running=false;stopMusic();startMenuMusic();$('play').textContent='▶ Resume';setPausedVisual(true)}else if(!over){running=true;setPausedVisual(false);$('play').textContent='Ⅱ Pause';$('controlGuide').style.display='none';startMusic()}};
