@@ -474,6 +474,60 @@ if(id==='bunny'){
  }
  for(let i=0;i<3;i++)ball('rainbow unicorn tail',-.1+i*.1,.72,-.78,.11,.2,.28,mat(['#f4a9c8','#a9dff2','#d2b1f2'][i]));
 }
+// Individual plush details make the new surfing friends recognisable.
+if(id==='seal'||id==='sea-lion'){
+ ball('pale seal belly',0,.83,.42,.42,.43,.13,cream);
+ for(let side of [-1,1]){const flipper=ball('seal flipper',side*.59,.65,.02,.16,.34,.25,fur);flipper.rotation.z=side*-.5}
+ if(id==='sea-lion')for(let k=0;k<9;k++)ball('sea lion mane tuft',Math.cos(k*Math.PI*2/9)*.54,1.45+Math.sin(k*Math.PI*2/9)*.22,.02,.1,.12,.1,mat('#c4a17f'));
+}else if(id==='shark'){
+ const finMat=mat('#536f87');const fin=new THREE.Mesh(new THREE.ConeGeometry(.24,.55,5),finMat);fin.position.set(0,1.72,-.18);fin.rotation.z=Math.PI;g.add(fin);
+ for(let side of [-1,1]){const fin2=new THREE.Mesh(new THREE.ConeGeometry(.15,.38,5),finMat);fin2.position.set(side*.62,.86,-.02);fin2.rotation.z=side*-.9;g.add(fin2)}
+ ball('shark pale belly',0,.82,.43,.4,.4,.13,cream);
+}else if(id==='turtle'){
+ const shell=ball('rounded turtle shell',0,.9,-.25,.57,.48,.28,mat('#4f9668'));shell.rotation.x=-.12;
+ for(let side of [-1,1]){ball('turtle front flipper',side*.55,.55,.28,.2,.16,.32,mat('#80bd76'));ball('turtle back flipper',side*.48,.42,-.35,.18,.14,.25,mat('#80bd76'))}
+}else if(id==='octopus'){
+ for(let k=0;k<8;k++){const a=k*Math.PI/4,arm=ball('octopus curling tentacle',Math.cos(a)*.45,.42,Math.sin(a)*.35,.13,.13,.42,fur);arm.rotation.y=a;arm.rotation.x=.2}
+}else if(id==='flamingo'){
+ const neck=new THREE.Mesh(new THREE.CatmullRomCurve3([new THREE.Vector3(0,1.55,.1),new THREE.Vector3(0,2.05,.16),new THREE.Vector3(.05,2.25,.32)]),new THREE.MeshBasicMaterial()); // decorative neck curve
+ const neckMesh=new THREE.Mesh(new THREE.TubeGeometry(neck.geometry?.parameters?.path||new THREE.CatmullRomCurve3([new THREE.Vector3(0,1.55,.1),new THREE.Vector3(0,2.05,.16),new THREE.Vector3(.05,2.25,.32)]),16,.09,8,false),fur);g.add(neckMesh);
+ ball('flamingo beak',.06,2.25,.38,.17,.06,.12,mat('#f1a34b'));
+ for(let side of [-1,1]){const leg=new THREE.Mesh(new THREE.CylinderGeometry(.035,.045,.48,7),mat('#e78fa8'));leg.position.set(side*.2,.12,.08);g.add(leg)}
+}else if(id==='whale'){
+ ball('whale pale belly',0,.82,.4,.46,.43,.14,cream);
+ const spout=new THREE.Mesh(new THREE.ConeGeometry(.09,.3,7),mat('#9adff0'));spout.position.set(0,2.15,-.04);g.add(spout);
+ for(let side of [-1,1])ball('whale tail fluke',side*.19,.78,-.9,.25,.09,.22,fur);
+}else if(id==='crab'){
+ for(let side of [-1,1]){const claw=ball('crab claw',side*.72,1.18,.05,.2,.2,.2,mat('#f5a58a'));claw.rotation.z=side*.5;const stalk=ball('crab eye stalk',side*.27,2.03,.13,.07,.22,.07,fur);ball('crab eye',side*.27,2.15,.18,.08,.08,.06,cream)}
+}else if(['seagull','pelican','puffin'].includes(id)){
+ const beak=ball('bird beak',0,1.43,.72,id==='pelican'?.18:.12,.08,.2,mat(id==='puffin'?'#f2a64a':'#e3b45c'));
+ for(let side of [-1,1]){const wing=ball('bird wing',side*.62,.96,-.05,.16,.35,.28,cream);wing.rotation.z=side*-.3}
+}else if(id==='elephant'){
+ for(let side of [-1,1])ball('elephant floppy ear',side*.67,1.54,-.02,.28,.4,.13,mat('#a9b7c0'));
+ const trunk=ball('elephant trunk',0,1.1,.69,.13,.34,.14,fur);trunk.rotation.x=-.35;
+}else if(id==='giraffe'){
+ for(let k=0;k<8;k++)ball('giraffe brown patch',(k%3-1)*.22,.55+Math.floor(k/3)*.34,.45, .09,.1,.025,mat('#a8753e'));
+}else if(id==='zebra'){
+ for(let k=0;k<5;k++){const stripe=ball('zebra stripe',0,.65+k*.22,.455,.48,.035,.025,mat('#41434a'))}
+}else if(id==='koala'){
+ for(let side of [-1,1]){ball('koala round ear',side*.68,1.86,-.02,.27,.27,.12,fur);ball('koala inner ear',side*.68,1.86,.09,.16,.17,.035,mat('#e8b1b5'))}
+ ball('koala dark nose',0,1.38,.7,.11,.16,.08,dark);
+}else if(id==='kangaroo'){
+ ball('kangaroo pouch',0,.83,.52,.28,.25,.08,mat('#e4c6a6'));
+ ball('kangaroo tail',0,.5,-.85,.18,.18,.65,fur);
+}else if(id==='monkey'||id==='lemur'||id==='raccoon'||id==='red-panda'||id==='capybara'||id==='sloth'||id==='beaver'){
+ const tail=ball('long plush tail',.12,.65,-.82,.18,.22,.58,fur);tail.rotation.x=-.2;
+ if(id==='raccoon'){ball('raccoon eye mask',0,1.58,.55,.48,.16,.055,dark);for(let k=0;k<4;k++)ball('raccoon tail ring',.12,.65,-.48-k*.16,.19,.23,.045,k%2?cream:dark)}
+ if(id==='red-panda'){ball('red panda cream cheeks',0,1.31,.57,.4,.2,.08,cream);for(let k=0;k<4;k++)ball('red panda tail band',.12,.65,-.48-k*.16,.19,.23,.05,k%2?cream:mat('#704b39'))}
+ if(id==='lemur'){for(let side of [-1,1])ball('lemur eye patch',side*.22,1.58,.55,.14,.13,.05,cream)}
+}else if(id==='reindeer'){
+ for(let side of [-1,1]){const ant=new THREE.Mesh(new THREE.CylinderGeometry(.035,.055,.48,7),mat('#795238'));ant.position.set(side*.32,2.08,-.1);ant.rotation.z=side*-.25;g.add(ant);const tine=new THREE.Mesh(new THREE.CylinderGeometry(.025,.035,.22,7),mat('#795238'));tine.position.set(side*.43,2.28,-.1);tine.rotation.z=side*-.6;g.add(tine)}
+ ball('reindeer red nose',0,1.4,.69,.09,.08,.07,mat('#e64d5b'));
+}
+if(p.section==='christmas'){
+ const scarf=new THREE.Mesh(new THREE.TorusGeometry(.43,.075,10,32),mat('#d94f68'));scarf.name='festive scarf';scarf.position.set(0,1.08,.04);scarf.rotation.x=Math.PI/2;g.add(scarf);
+ const scarfTail=ball('scarf end',.3,.94,.36,.09,.24,.07,mat('#d94f68'));scarfTail.rotation.z=-.3;
+}
 // Fine, short fleece tufts catch the light and soften the silhouette.
 const fluffGeo=new THREE.ConeGeometry(.012,.045,3);
 const fluff=new THREE.InstancedMesh(fluffGeo,fur,1500);
