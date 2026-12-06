@@ -1,4 +1,4 @@
-const CACHE='jellyjump-v75';
+const CACHE='jellyjump-v76';;
 const FILES=['./','./index.html','./manifest.json','./icon.svg','./icon.png','./icon.png?v=4'];
 
 self.addEventListener('install',event=>{
