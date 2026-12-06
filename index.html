@@ -557,9 +557,12 @@ if(id!=='frog'){
 if(p.section==='surfing'){
  // Every surfing friend gets their own colourful little surfboard beneath its paws.
  const boardMat=mat(['#ff8eaa','#55cde0','#ffd15e','#a98be8','#78cf91'][pets.indexOf(p)%5]);
- const board=new THREE.Mesh(new THREE.BoxGeometry(1.85,.19,3.35,3,1,8),boardMat);board.name='surfboard';board.position.set(0,-.035,.58);board.castShadow=true;g.add(board);
- const stripe=new THREE.Mesh(new THREE.BoxGeometry(.24,.04,3.02),mat('#fff6df'));stripe.position.set(0,.075,.58);g.add(stripe);
- const fin=new THREE.Mesh(new THREE.ConeGeometry(.2,.4,5),mat('#fff6df'));fin.name='surfboard fin';fin.position.set(0,-.14,-.98);fin.rotation.x=Math.PI;g.add(fin);
+ const board=new THREE.Mesh(new THREE.BoxGeometry(1.9,.2,3.15,3,1,8),boardMat);board.name='surfboard';board.position.set(0,-.035,1.02);board.castShadow=true;g.add(board);
+ // Big raised pointed nose extends clearly ahead of the animal during gameplay.
+ const nose=new THREE.Mesh(new THREE.ConeGeometry(.96,1.35,8),boardMat);nose.name='surfboard front nose';nose.rotation.x=Math.PI/2;nose.position.set(0,.015,3.05);nose.castShadow=true;g.add(nose);
+ const stripe=new THREE.Mesh(new THREE.BoxGeometry(.25,.045,3.65),mat('#fff6df'));stripe.position.set(0,.085,1.15);g.add(stripe);
+ const noseStripe=new THREE.Mesh(new THREE.BoxGeometry(.18,.05,.85),mat('#fff6df'));noseStripe.position.set(0,.08,2.95);noseStripe.rotation.x=-.18;g.add(noseStripe);
+ const fin=new THREE.Mesh(new THREE.ConeGeometry(.2,.4,5),mat('#fff6df'));fin.name='surfboard fin';fin.position.set(0,-.14,-.65);fin.rotation.x=Math.PI;g.add(fin);
 }
 if(id==='reindeer'){
  for(let side of [-1,1]){const ant=new THREE.Mesh(new THREE.CylinderGeometry(.035,.055,.48,7),mat('#795238'));ant.position.set(side*.32,2.08,-.1);ant.rotation.z=side*-.25;g.add(ant);const tine=new THREE.Mesh(new THREE.CylinderGeometry(.025,.035,.22,7),mat('#795238'));tine.position.set(side*.43,2.28,-.1);tine.rotation.z=side*-.6;g.add(tine)}
