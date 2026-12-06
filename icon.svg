@@ -1,20 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
 <defs>
  <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#ffe66b"/><stop offset="1" stop-color="#ff9f43"/></linearGradient>
- <linearGradient id="frog" x2=".2" y2="1"><stop stop-color="#fff06a"/><stop offset=".55" stop-color="#ffd52e"/><stop offset="1" stop-color="#f0a900"/></linearGradient>
- <linearGradient id="belly" x2="0" y2="1"><stop stop-color="#ffe76a"/><stop offset="1" stop-color="#f5bd18"/></linearGradient>
+ <linearGradient id="frog" x2=".2" y2="1"><stop stop-color="#b6f36d"/><stop offset=".55" stop-color="#83d94f"/><stop offset="1" stop-color="#4fae42"/></linearGradient>
+ <linearGradient id="belly" x2="0" y2="1"><stop stop-color="#fff3c9"/><stop offset="1" stop-color="#e7d9a4"/></linearGradient>
  <linearGradient id="lens" x2=".2" y2="1"><stop stop-color="#50545f"/><stop offset=".45" stop-color="#171923"/><stop offset="1" stop-color="#05070d"/></linearGradient>
  <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="9"/><feOffset dy="10"/><feComponentTransfer><feFuncA type="linear" slope=".22"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 </defs>
 <rect width="512" height="512" rx="112" fill="url(#bg)"/>
 <circle cx="256" cy="250" r="205" fill="none" stroke="#f5bd18" stroke-width="13" opacity=".95"/>
-<path d="M89 181l14-30 14 30 30 14-30 14-14 30-14-30-30-14zM382 120l10-22 10 22 22 10-22 10-10 22-10-22-22-10zM402 339l9-19 9 19 19 9-19 9-9 19-9-19-19-9z" fill="#ffd52e" opacity=".98"/>
+<path d="M89 181l14-30 14 30 30 14-30 14-14 30-14-30-30-14zM382 120l10-22 10 22 22 10-22 10-10 22-10-22-22-10zM402 339l9-19 9 19 19 9-19 9-9 19-9-19-19-9z" fill="#fff" opacity=".95"/>
 <g filter="url(#shadow)">
  <ellipse cx="256" cy="390" rx="151" ry="91" fill="url(#frog)" stroke="#347e39" stroke-width="7"/>
  <path d="M154 370q102-70 204 0v91H154z" fill="url(#belly)" opacity=".98"/>
  <ellipse cx="173" cy="150" rx="58" ry="66" fill="url(#frog)" stroke="#347e39" stroke-width="7"/>
  <ellipse cx="339" cy="150" rx="58" ry="66" fill="url(#frog)" stroke="#347e39" stroke-width="7"/>
- <ellipse cx="173" cy="151" rx="27" ry="33" fill="#ffe76a" opacity=".98"/>
+ <ellipse cx="173" cy="151" rx="27" ry="33" fill="#fff" opacity=".9"/>
  <ellipse cx="339" cy="151" rx="27" ry="33" fill="#fff" opacity=".9"/>
  <ellipse cx="173" cy="154" rx="12" ry="19" fill="#273d31"/>
  <ellipse cx="339" cy="154" rx="12" ry="19" fill="#273d31"/>
@@ -23,10 +23,10 @@
  <ellipse cx="126" cy="315" rx="22" ry="13" fill="#ff9a91" opacity=".75"/>
  <ellipse cx="386" cy="315" rx="22" ry="13" fill="#ff9a91" opacity=".75"/>
  <path d="M213 330q43 36 86 0" fill="none" stroke="#315b36" stroke-width="9" stroke-linecap="round"/>
- <path d="M81 220q0-18 22-22l136-9q17-1 26 12 9-13 26-12l137 9q22 2 22 22l-7 73q-3 29-32 31l-119 5q-35 1-45-30l-8-24-8 24q-10 31-45 30l-119-5q-29-2-32-31z" fill="#10131c" stroke="#f5bd18" stroke-width="10" stroke-linejoin="round"/>
+ <path d="M81 220q0-18 22-22l136-9q17-1 26 12 9-13 26-12l137 9q22 2 22 22l-7 73q-3 29-32 31l-119 5q-35 1-45-30l-8-24-8 24q-10 31-45 30l-119-5q-29-2-32-31z" fill="#10131c" stroke="#fff" stroke-width="10" stroke-linejoin="round"/>
  <path d="M100 218q0-7 9-8l127-8q25-2 31 23l9 39q5 23-20 25l-119 5q-20 1-22-19z" fill="url(#lens)" stroke="#353946" stroke-width="6"/>
  <path d="M246 225q6-23 31-23l127 8q9 1 9 8l-15 57q-2 20-22 19l-119-5q-25-2-20-25z" fill="url(#lens)" stroke="#353946" stroke-width="6"/>
- <path d="M126 222l57-5M292 218l60 4" stroke="#f5bd18" stroke-width="9" stroke-linecap="round" opacity=".45"/>
+ <path d="M126 222l57-5M292 218l60 4" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".45"/>
  <path d="M250 236q6-12 12 0" stroke="#10131c" stroke-width="12" fill="none" stroke-linecap="round"/>
 </g>
 </svg>
