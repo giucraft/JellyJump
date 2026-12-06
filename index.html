@@ -195,44 +195,46 @@ function composedMusicTick(){
 function startComposition(composition,mode){if(muted)return;if(musicTimer){clearInterval(musicTimer);musicTimer=null}audioReady();activeComposition=composition;activeMusicMode=mode;musicStep=0;musicInterval=mode==='menu'?650:625;composedMusicTick();musicTimer=setInterval(composedMusicTick,musicInterval)}
 function neonDanceTick(){
  if(muted||!audioCtx)return;
- // Original instrumental dance loop: bright synth chords, a rounded bass groove,
- // crisp percussion and a changing melody. It does not use the referenced song.
- const step=musicStep%128,bar=Math.floor(step/16),within=step%16;
- const beat=Math.floor(within/4),sub=within%4,now=audioCtx.currentTime;
- const roots=[57,53,60,55,57,53,62,55];
- const root=roots[bar%roots.length];
- const scale=[0,2,4,7,9,11,12];
- const chords=[[0,2,4],[0,2,5],[0,2,4],[0,2,5]];
- const bassPattern=[0,-1,0,7,0,-1,3,7,0,-1,0,7,5,-1,3,7];
- const melody=[
-  [12,-1,16,-1,19,-1,16,14,12,-1,14,-1,16,19,21,-1],
-  [19,-1,16,-1,14,-1,12,14,16,-1,19,-1,21,19,16,-1],
-  [12,-1,14,16,19,-1,16,-1,14,-1,12,-1,9,12,14,-1],
-  [16,-1,19,-1,21,19,16,-1,14,-1,16,-1,19,21,24,-1]
- ];
- // Four-on-the-floor kick and a light offbeat clap/hat pattern.
- if(within===0||within===8)tone(58,.22,'sine',.075);
- if(within===4||within===12){tone(196,.11,'triangle',.027);tone(880,.055,'square',.006,.012)}
- if(within===2||within===6||within===10||within===14)tone(6200,.035,'square',.004);
- // Warm, gently sustained chord bed at the start of each bar.
+ // Original upbeat neon-pop instrumental. Eight short bars loop with a changing
+ // chord progression, a steady dance beat, warm bass and a simple original hook.
+ const step=musicStep%64,bar=Math.floor(step/8),within=step%8;
+ const beat=Math.floor(within/2),offbeat=within%2;
+ const now=audioCtx.currentTime;
+ const roots=[48,43,45,41,48,43,45,41]; // C, G, A minor, F
+ const root=roots[bar];
+ const chordTypes=[[0,4,7],[0,4,7],[0,3,7],[0,4,7]];
+ const chord=chordTypes[bar%4];
+ // Soft four-on-the-floor kick and a bright backbeat.
+ if(within===0||within===4)tone(54,.19,'sine',.065);
+ if(within===2||within===6){
+  tone(185,.11,'triangle',.018);
+  tone(920,.055,'triangle',.008,.012);
+ }
+ // Light ticking hats keep the groove moving without becoming harsh.
+ if(offbeat===1)tone(5200,.025,'sine',.0025);
+ // Smooth, bright chord layer, refreshed once per bar.
  if(within===0){
-  const chord=chords[bar%chords.length];
-  chord.forEach((degree,i)=>{
-   const note=root+12+scale[degree];
-   tone(midi(note),.82,'triangle',.012,i*.025);
-   tone(midi(note+12),.58,'sine',.004,i*.025);
+  chord.forEach((interval,i)=>{
+   tone(midi(root+interval+12),.88,'triangle',.010,i*.018);
+   tone(midi(root+interval+24),.68,'sine',.0035,i*.018);
   });
  }
- // Bouncy bass with occasional octave lift.
- const bassNote=bassPattern[within];
- if(bassNote>=0)tone(midi(33+bassNote+(bar===5&&within===14?12:0)),.19,'sawtooth',.032);
- // A distinct, melodic hook that changes every four bars.
- const phrase=melody[Math.floor(bar/2)%melody.length];
+ // Bouncy bass: root, octave and fifth, with space between notes.
+ const bass=[0,-1,12,-1,7,-1,12,-1][within];
+ if(bass>=0)tone(midi(root-12+bass),.16,'triangle',.033);
+ // A fresh, easy-to-follow melodic phrase in C major / A minor.
+ const hooks=[
+  [12,-1,16,-1,19,16,14,-1],
+  [19,-1,16,-1,14,12,14,-1],
+  [12,-1,14,16,19,-1,16,14],
+  [16,-1,19,-1,21,19,16,-1]
+ ];
+ const phrase=hooks[Math.floor(bar/2)%hooks.length];
  const note=phrase[within];
- if(note>=0)tone(midi(root+note),.16,'sawtooth',.014,0);
- // Small high sparkle at the end of every second bar.
- if(bar%2===1&&within===15)tone(midi(root+31),.22,'sine',.008);
- musicStep++;if(musicStep>=128)musicStep=0;
+ if(note!==-1)tone(midi(root+note),.20,'sine',.014);
+ // Small lift at the end of each four-bar phrase.
+ if((bar===3||bar===7)&&within===7)tone(midi(root+31),.32,'triangle',.009);
+ musicStep++;if(musicStep>=64)musicStep=0;
 }
 function startNeonDance(){
  if(musicTimer){clearInterval(musicTimer);musicTimer=null}
