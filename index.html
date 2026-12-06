@@ -197,7 +197,12 @@ const pets=[
 {id:'beaver',name:'Beaver',color:'#a87955',cost:365,section:'surfing'},
 {id:'reindeer',name:'Reindeer',color:'#b98258',cost:150,section:'christmas',seasonal:true},
 {id:'polar-bear',name:'Polar Bear',color:'#f1eee5',cost:175,section:'christmas',seasonal:true},
-{id:'robin',name:'Robin',color:'#b97856',cost:200,section:'christmas',seasonal:true}
+{id:'robin',name:'Robin',color:'#b97856',cost:200,section:'christmas',seasonal:true},
+{id:'jellybean-squish',name:'Jellybean Squish',color:'#ff8fbd',cost:300,section:'needoh'},
+{id:'rainbow-swirl',name:'Rainbow Swirl',color:'#79c9ed',cost:340,section:'needoh'},
+{id:'gummy-cube',name:'Gummy Cube',color:'#9bdb8a',cost:385,section:'needoh'},
+{id:'star-squish',name:'Star Squish',color:'#b69af0',cost:425,section:'needoh'},
+{id:'peachy-pop',name:'Peachy Pop',color:'#ffb46f',cost:467,section:'needoh'}
 ];let selected='bunny',unlocked=new Set(['bunny','kitten','frog','bear','dog',...JSON.parse(localStorage.jjFriends||'[]')]),running=false,paused=false,over=false,score=0,drops=0,best=Number(localStorage.jjBest||0),speed=17,lane=0,targetLane=0,vy=0,onGround=true,jumpCount=0,slideTimer=0,turnClock=0,turnTimer=0,spawnClock=0,gemClock=0,objects=[],clock=new THREE.Clock();
 const waveNames=["Sunny Shores","Candy Garden","Cloud Castle","Big Splash","Rainbow Reef","Jellybean Junction","Moonlight Meadow","Bubble Bay","Starlight Speedway","Peachy Peaks","Twinkle Treetops","Coral Carnival","Marshmallow Mountain","Doodle Desert","Pixie Playground","Puddle Parade","Cotton Candy Cove","Comet Carousel","Lollipop Lagoon","Dreamland Dash"];let highestWave=Number(localStorage.jjHighestWave||1),currentWave=1,selectedWave=Math.max(1,Math.min(highestWave,Number(localStorage.jjResumeWave||highestWave))),waveElapsed=0,breakTimer=0,inBreak=false;const finishedWave1=localStorage.jjFinishedWave1==='yes';
 // Cute original audio made with Web Audio: no downloads or external music files.
@@ -289,7 +294,7 @@ function refreshSoundButton(){$('sound').textContent=muted?'🔇':'🔊';$('soun
 
 $('best').textContent=best;
 function makePet(id){
-const p=pets.find(v=>v.id===id)||pets[0],fur=new THREE.MeshStandardMaterial({color:p.color,roughness:1,metalness:0,bumpMap:fleeceTexture,bumpScale:.045}),g=new THREE.Group();
+const p=pets.find(v=>v.id===id)||pets[0],fur=new THREE.MeshStandardMaterial({color:p.color,roughness:p.section==='needoh'?.24:1,metalness:0,bumpMap:p.section==='needoh'?null:fleeceTexture,bumpScale:.045}),g=new THREE.Group();
 const cream=mat('#fff5e7'),dark=mat('#39404d'),pink=mat('#f2a9bd'),paw=mat(p.color);
 function ball(name,x,y,z,sx,sy,sz,m){const o=new THREE.Mesh(new THREE.SphereGeometry(1,48,32),m);o.name=name;o.position.set(x,y,z);o.scale.set(sx,sy,sz);o.castShadow=true;g.add(o);return o}
 function ear(x,y,z,sx,sy,sz,m=fur){return ball('ear',x,y,z,sx,sy,sz,m)}
@@ -311,7 +316,30 @@ const backSeam=new THREE.CatmullRomCurve3([
  new THREE.Vector3(0,.76,-.49),new THREE.Vector3(0,.42,-.38)
 ]);
 const seam=new THREE.Mesh(new THREE.TubeGeometry(backSeam,28,.012,5,false),thread);seam.name='tiny plush seam';g.add(seam);
-if(id==='bunny'){
+if(p.section==='needoh'){
+ // Original glossy, jelly-like squishy friends — inspired by sensory squish toys.
+ g.children.forEach(o=>o.visible=false);
+ const squishMat=new THREE.MeshPhysicalMaterial({color:p.color,roughness:.2,metalness:0,clearcoat:1,clearcoatRoughness:.12});
+ const main=ball('glossy squishy body',0,1.08,.02,.73,.78,.64,squishMat);
+ if(id==='jellybean-squish'){
+  main.scale.set(.68,.86,.62);
+  const cap=ball('jellybean shine spot',-.24,1.55,.51,.13,.2,.025,mat('#fff5f7'));
+ }else if(id==='rainbow-swirl'){
+  main.scale.set(.77,.76,.65);
+  for(let k=0;k<3;k++){const ring=new THREE.Mesh(new THREE.TorusGeometry(.55-k*.09,.045,8,40),mat(['#ffdf70','#f28fbd','#fff2d5'][k]));ring.name='rainbow swirl band';ring.position.set(0,1.08,.16+k*.035);ring.rotation.x=Math.PI/2;g.add(ring)}
+ }else if(id==='gummy-cube'){
+  main.scale.set(.77,.7,.7);
+  const cubeTop=ball('soft cube top',0,1.67,.02,.62,.19,.58,squishMat);
+ }else if(id==='star-squish'){
+  main.scale.set(.72,.73,.62);
+  for(let k=0;k<5;k++){const point=new THREE.Mesh(new THREE.ConeGeometry(.2,.46,5),squishMat);point.name='star squish point';const a=k*Math.PI*2/5;point.position.set(Math.cos(a)*.52,1.22+Math.sin(a)*.52,.03);point.rotation.z=-a;g.add(point)}
+ }else if(id==='peachy-pop'){
+  main.scale.set(.78,.73,.65);
+  const leaf=ball('peach leaf',.18,1.84,-.01,.13,.25,.07,mat('#69b96b'));leaf.rotation.z=-.55;
+  const leaf2=ball('peach leaf',-.12,1.86,-.01,.13,.22,.07,mat('#83c978'));leaf2.rotation.z=.5;
+ }
+ for(let side of [-1,1]){ball('tiny squishy foot',side*.32,.22,.13,.2,.13,.2,squishMat);ball('tiny squishy arm',side*.66,1.05,.04,.13,.22,.16,squishMat)}
+}else if(id==='bunny'){
  // Soft, long floppy lop ears like the collector-guide bunny.
  for(let s of [-1,1]){
   const e=ear(s*.56,1.9,-.04,.2,.48,.16);
@@ -631,7 +659,7 @@ document.querySelectorAll('[data-icon]').forEach(el=>{el.innerHTML=friendIcon(el
 function christmasOpen(){const d=new Date();return d.getFullYear()<2026||(d.getFullYear()===2026&&(d.getMonth()<11||(d.getMonth()===11&&d.getDate()<=25)))}
 function renderBook(){
  $('cards').innerHTML='';
- const sections=[{id:'',title:'Original Friends'},{id:'surfing',title:'🏄 Surfing Collection'},{id:'christmas',title:'🎄 Christmas Special'}];
+ const sections=[{id:'',title:'Original Friends'},{id:'surfing',title:'🏄 Surfing Collection'},{id:'needoh',title:'✨ Squishy Friends'},{id:'christmas',title:'🎄 Christmas Special'}];
  sections.forEach(section=>{
   const members=pets.filter(p=>(p.section||'')===section.id&&(!p.seasonal||christmasOpen()||unlocked.has(p.id)));
   if(!members.length)return;
