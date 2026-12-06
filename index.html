@@ -193,7 +193,25 @@ function composedMusicTick(){
  musicStep++;if(musicStep>=96)musicStep=0;
 }
 function startComposition(composition,mode){if(muted)return;if(musicTimer){clearInterval(musicTimer);musicTimer=null}audioReady();activeComposition=composition;activeMusicMode=mode;musicStep=0;musicInterval=mode==='menu'?650:625;composedMusicTick();musicTimer=setInterval(composedMusicTick,musicInterval)}
-function startMusic(){startComposition(waveCompositions[(currentWave-1)%waveCompositions.length],'wave')}
+function neonDanceTick(){
+ if(muted||!audioCtx)return;
+ const step=musicStep%64,bar=Math.floor(step/16),beat=step%16,now=audioCtx.currentTime;
+ const bass=[0,0,7,0,3,3,10,7,0,0,7,0,5,3,10,7];
+ const lead=[12, -1, 15, -1, 19, -1, 15, 12, 10, -1, 12, -1, 15, 19, 22, -1];
+ const root=57,scale=[0,2,4,7,9];
+ if(beat===0||beat===8)tone(55,.16,'sine',.075);
+ if(beat===4||beat===12){tone(185,.09,'triangle',.035);tone(1100,.055,'square',.012,.01)}
+ if(beat%2===1)tone(7200,.025,'square',.006);
+ if(beat%4===0){const chord=[[0,2,4],[3,5,1],[4,1,3],[0,2,4]][bar%4];chord.forEach((d,i)=>tone(midi(root+12+scale[d]),.34,'sawtooth',.012,i*.012))}
+ if(beat%2===0){const n=bass[beat];tone(midi(33+n),.13,'sawtooth',.045)}
+ const note=lead[beat];if(note>=0)tone(midi(root+note+(bar===3&&beat>=12?12:0)),.11,'square',.022);
+ musicStep++;if(musicStep>=64)musicStep=0;
+}
+function startNeonDance(){
+ if(musicTimer){clearInterval(musicTimer);musicTimer=null}
+ audioReady();activeMusicMode='neon';musicStep=0;musicInterval=125;neonDanceTick();musicTimer=setInterval(neonDanceTick,musicInterval);
+}
+function startMusic(){if(currentWave===1)startComposition(waveCompositions[0],'wave');else startNeonDance()}
 function startMenuMusic(){startComposition(menuComposition,'menu')}
 function syncMusicTempo(gameSpeed){if(!musicTimer||activeMusicMode!=='wave')return;const nextInterval=Math.round(625-(gameSpeed-17)*8.75);if(Math.abs(nextInterval-musicInterval)<2)return;musicInterval=nextInterval;clearInterval(musicTimer);musicTimer=setInterval(composedMusicTick,musicInterval)}
 function stopMusic(){if(musicTimer){clearInterval(musicTimer);musicTimer=null}musicInterval=625}
