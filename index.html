@@ -489,8 +489,8 @@ if(id==='seal'||id==='sea-lion'){
 }else if(id==='octopus'){
  for(let k=0;k<8;k++){const a=k*Math.PI/4,arm=ball('octopus curling tentacle',Math.cos(a)*.45,.42,Math.sin(a)*.35,.13,.13,.42,fur);arm.rotation.y=a;arm.rotation.x=.2}
 }else if(id==='flamingo'){
- const neck=new THREE.Mesh(new THREE.CatmullRomCurve3([new THREE.Vector3(0,1.55,.1),new THREE.Vector3(0,2.05,.16),new THREE.Vector3(.05,2.25,.32)]),new THREE.MeshBasicMaterial()); // decorative neck curve
- const neckMesh=new THREE.Mesh(new THREE.TubeGeometry(neck.geometry?.parameters?.path||new THREE.CatmullRomCurve3([new THREE.Vector3(0,1.55,.1),new THREE.Vector3(0,2.05,.16),new THREE.Vector3(.05,2.25,.32)]),16,.09,8,false),fur);g.add(neckMesh);
+ const neck=ball('flamingo curved neck',0,1.9,.18,.105,.48,.11,fur);neck.rotation.z=-.08;
+ ball('flamingo head',.04,2.28,.22,.19,.17,.17,fur);
  ball('flamingo beak',.06,2.25,.38,.17,.06,.12,mat('#f1a34b'));
  for(let side of [-1,1]){const leg=new THREE.Mesh(new THREE.CylinderGeometry(.035,.045,.48,7),mat('#e78fa8'));leg.position.set(side*.2,.12,.08);g.add(leg)}
 }else if(id==='whale'){
@@ -520,11 +520,7 @@ if(id==='seal'||id==='sea-lion'){
  if(id==='raccoon'){ball('raccoon eye mask',0,1.58,.55,.48,.16,.055,dark);for(let k=0;k<4;k++)ball('raccoon tail ring',.12,.65,-.48-k*.16,.19,.23,.045,k%2?cream:dark)}
  if(id==='red-panda'){ball('red panda cream cheeks',0,1.31,.57,.4,.2,.08,cream);for(let k=0;k<4;k++)ball('red panda tail band',.12,.65,-.48-k*.16,.19,.23,.05,k%2?cream:mat('#704b39'))}
  if(id==='lemur'){for(let side of [-1,1])ball('lemur eye patch',side*.22,1.58,.55,.14,.13,.05,cream)}
-}else if(id==='reindeer'){
- for(let side of [-1,1]){const ant=new THREE.Mesh(new THREE.CylinderGeometry(.035,.055,.48,7),mat('#795238'));ant.position.set(side*.32,2.08,-.1);ant.rotation.z=side*-.25;g.add(ant);const tine=new THREE.Mesh(new THREE.CylinderGeometry(.025,.035,.22,7),mat('#795238'));tine.position.set(side*.43,2.28,-.1);tine.rotation.z=side*-.6;g.add(tine)}
- ball('reindeer red nose',0,1.4,.69,.09,.08,.07,mat('#e64d5b'));
-}
-if(p.section==='christmas'){
+}else if(p.section==='christmas'){
  const scarf=new THREE.Mesh(new THREE.TorusGeometry(.43,.075,10,32),mat('#d94f68'));scarf.name='festive scarf';scarf.position.set(0,1.08,.04);scarf.rotation.x=Math.PI/2;g.add(scarf);
  const scarfTail=ball('scarf end',.3,.94,.36,.09,.24,.07,mat('#d94f68'));scarfTail.rotation.z=-.3;
 }
